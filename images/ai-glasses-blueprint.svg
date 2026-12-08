@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <defs>
+    <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#5b8fd6" stroke-opacity=".18" stroke-width="1"/></pattern>
+    <pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g1)"/><path d="M100 0H0V100" fill="none" stroke="#7aa7e6" stroke-opacity=".32" stroke-width="1.2"/></pattern>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><circle cx="5" cy="5" r="4" fill="#e8f1ff"/></marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#0b3a7a"/>
+  <rect width="1280" height="720" fill="url(#g2)"/>
+  <rect x="24" y="24" width="1232" height="672" fill="none" stroke="#e8f1ff" stroke-opacity=".7" stroke-width="2"/>
+
+  <!-- Title block -->
+  <g fill="#e8f1ff">
+    <text x="56" y="78" font-size="30" font-weight="700" letter-spacing="3">AI GLASSES</text>
+    <text x="56" y="106" font-size="15" fill-opacity=".75" letter-spacing="2">FRONT VIEW · SYSTEM LAYOUT · REV 0.3</text>
+  </g>
+  <g stroke="#e8f1ff" stroke-opacity=".7" fill="none" stroke-width="1.5">
+    <rect x="976" y="600" width="256" height="72"/>
+    <path d="M976 624H1232M1104 624V672"/>
+  </g>
+  <g fill="#e8f1ff" font-size="12" letter-spacing="1">
+    <text x="988" y="617" fill-opacity=".8">PROJECT: DIY AI GLASSES</text>
+    <text x="988" y="646" fill-opacity=".8">DESIGN: B. LEE</text>
+    <text x="988" y="662" fill-opacity=".6">SHEET 1 / 1</text>
+    <text x="1116" y="646" fill-opacity=".8">STATUS:</text>
+    <text x="1116" y="662" fill="#7cf0b0">BUILDING</text>
+  </g>
+
+  <!-- Glasses frame (front view) -->
+  <g fill="none" stroke="#e8f1ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- top bar -->
+    <path d="M300 300 Q640 270 980 300"/>
+    <!-- left lens -->
+    <path d="M318 302 Q332 452 470 462 Q590 470 608 360 Q614 318 590 306 Q450 290 318 302Z"/>
+    <!-- right lens -->
+    <path d="M962 302 Q948 452 810 462 Q690 470 672 360 Q666 318 690 306 Q830 290 962 302Z"/>
+    <!-- bridge -->
+    <path d="M608 322 Q640 300 672 322"/>
+    <!-- temples (receding) -->
+    <path d="M300 300 L238 288 L214 300"/>
+    <path d="M980 300 L1042 288 L1066 300"/>
+  </g>
+  <!-- lens glass tint -->
+  <g fill="#9cc4ff" fill-opacity=".08">
+    <path d="M318 302 Q332 452 470 462 Q590 470 608 360 Q614 318 590 306 Q450 290 318 302Z"/>
+    <path d="M962 302 Q948 452 810 462 Q690 470 672 360 Q666 318 690 306 Q830 290 962 302Z"/>
+  </g>
+
+  <!-- HUD text panel inside right lens -->
+  <g>
+    <rect x="712" y="336" width="200" height="86" rx="6" fill="#0b3a7a" fill-opacity=".55" stroke="#7cf0b0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="724" y="358" font-size="12" fill="#7cf0b0">AI: That's a $24.99</text>
+    <text x="724" y="376" font-size="12" fill="#7cf0b0">mechanical keyboard.</text>
+    <text x="724" y="398" font-size="12" fill="#e8f1ff" fill-opacity=".8">&gt; write a python script</text>
+    <text x="724" y="414" font-size="12" fill="#e8f1ff" fill-opacity=".8">&gt; ...</text>
+  </g>
+
+  <!-- Components -->
+  <!-- camera at left hinge -->
+  <circle cx="330" cy="312" r="13" fill="#0b3a7a" stroke="#e8f1ff" stroke-width="3"/>
+  <circle cx="330" cy="312" r="5" fill="#7cf0b0"/>
+  <!-- mic at bridge -->
+  <rect x="631" y="300" width="18" height="10" rx="3" fill="#e8f1ff"/>
+  <!-- speakers on temples -->
+  <rect x="226" y="282" width="26" height="12" rx="4" fill="#e8f1ff"/>
+  <rect x="1028" y="282" width="26" height="12" rx="4" fill="#e8f1ff"/>
+  <!-- compute / battery module on right temple -->
+  <rect x="992" y="292" width="40" height="18" rx="4" fill="none" stroke="#e8f1ff" stroke-width="2.5"/>
+
+  <!-- Callouts -->
+  <g stroke="#e8f1ff" stroke-width="1.5" fill="none" marker-start="url(#dot)">
+    <path d="M330 312 L250 200 H120"/>
+    <path d="M640 305 L640 190"/>
+    <path d="M239 288 L180 410 H96"/>
+    <path d="M812 336 L880 200 H1010"/>
+    <path d="M1012 292 L1120 410 H1180"/>
+  </g>
+  <g fill="#e8f1ff">
+    <text x="56" y="172" font-size="16" font-weight="700">01 CAMERA</text>
+    <text x="56" y="192" font-size="12" fill-opacity=".75">Live view, sees what you see</text>
+
+    <text x="560" y="160" font-size="16" font-weight="700">02 MICROPHONE</text>
+    <text x="560" y="180" font-size="12" fill-opacity=".75">Talk to the AI by voice</text>
+
+    <text x="56" y="438" font-size="16" font-weight="700">03 SPEAKER</text>
+    <text x="56" y="458" font-size="12" fill-opacity=".75">AI talks back to you</text>
+
+    <text x="900" y="172" font-size="16" font-weight="700">04 HEADS-UP TEXT</text>
+    <text x="900" y="192" font-size="12" fill-opacity=".75">Answers shown in your view</text>
+
+    <text x="1040" y="438" font-size="16" font-weight="700">05 AI + POWER</text>
+    <text x="1040" y="458" font-size="12" fill-opacity=".75">Assistant, code, prices</text>
+  </g>
+
+  <!-- dimension line -->
+  <g stroke="#e8f1ff" stroke-opacity=".6" stroke-width="1.2" fill="none">
+    <path d="M300 540 H980"/><path d="M300 530 V550 M980 530 V550"/>
+  </g>
+  <text x="640" y="532" text-anchor="middle" fill="#e8f1ff" fill-opacity=".7" font-size="12">FRAME WIDTH</text>
+
+  <!-- flow -->
+  <g fill="#e8f1ff" font-size="13" letter-spacing="1">
+    <text x="56" y="620" fill-opacity=".9">FLOW:  SEE (camera) → HEAR (mic) → THINK (AI) → SPEAK (speaker) + SHOW (heads-up text)</text>
+    <text x="56" y="648" fill-opacity=".6">Ask "what is this?" or "how much does this cost?" and get the answer out loud and in your view.</text>
+  </g>
+</svg>
