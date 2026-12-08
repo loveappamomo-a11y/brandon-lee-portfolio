@@ -99,3 +99,53 @@ function parallax() {
   layers.forEach((el) => { el.style.translate = `0 ${(y * parseFloat(el.dataset.depth) * 0.4).toFixed(1)}px`; });
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+
+// Code card: values type out, delete, and switch to the next word, one line at a time
+(() => {
+  const pre = document.querySelector('.code-card pre');
+  const items = [...document.querySelectorAll('.code-card .cycle')].map((el) => ({
+    el, words: JSON.parse(el.dataset.words), i: 0,
+  }));
+  if (!pre || !items.length) return;
+
+  // Reserve the tallest layout so the card never jumps in height
+  function reserveHeight() {
+    pre.style.minHeight = '';
+    const saved = items.map((it) => it.el.textContent);
+    let max = pre.offsetHeight;
+    const longest = items.map((it) => it.words.reduce((a, b) => (b.length > a.length ? b : a)));
+    items.forEach((it, k) => { it.el.textContent = longest[k]; });
+    max = Math.max(max, pre.offsetHeight);
+    items.forEach((it, k) => { it.el.textContent = saved[k]; });
+    pre.style.minHeight = max + 'px';
+  }
+  reserveHeight();
+  addEventListener('resize', reserveHeight);
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  async function run() {
+    let k = 0;
+    await wait(1800);
+    for (;;) {
+      if (document.hidden) { await wait(500); continue; }
+      const it = items[k];
+      const next = it.words[(it.i + 1) % it.words.length];
+      it.i = (it.i + 1) % it.words.length;
+      if (still()) {
+        it.el.textContent = next;
+      } else {
+        it.el.classList.add('typing');
+        for (let t = it.el.textContent; t.length; t = t.slice(0, -1)) { it.el.textContent = t.slice(0, -1); await wait(28); }
+        await wait(220);
+        for (let n = 1; n <= next.length; n++) { it.el.textContent = next.slice(0, n); await wait(55 + Math.random() * 45); }
+        await wait(600);
+        it.el.classList.remove('typing');
+      }
+      k = (k + 1) % items.length;
+      await wait(still() ? 2500 : 900);
+    }
+  }
+  run();
+})();

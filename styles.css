@@ -312,3 +312,15 @@ button.thumb img { width: 100%; height: 100%; object-fit: cover; object-position
 .email-pill svg { width: 18px; height: 18px; color: var(--accent); }
 .email-pill:hover { border-color: var(--accent); }
 .loc-pill { color: var(--muted); }
+
+/* ===== 3D background + typing code card ===== */
+html { background: var(--bg); transition: background-color .25s ease; }
+body { background: transparent; }
+.bg3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: block; }
+.code-card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: color-mix(in srgb, var(--card) 88%, transparent); }
+.cycle.typing::after {
+  content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -0.15em;
+  background: var(--accent); animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cycle.typing::after { animation: none; } }
