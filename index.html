@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2318181B%27/%3E%3Cpath d=%27M12 10l-6 6 6 6M20 10l6 6-6 6%27 fill=%27none%27 stroke=%27%2360A5FA%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Brandon Lee — Software Developer">
-  <meta property="og:description" content="Developer who has launched two SaaS products with paying customers (ClipQuant, Moonwatchr), plus trading, chess and crypto tools and a 3D game.">
+  <meta property="og:description" content="Developer who has launched two SaaS products with paying customers (ClipQuant, Moonwatchr), plus AI agents, trading bots and crypto tools.">
   <meta property="og:image" content="https://brandon-lee-portfolio.onrender.com/images/clipquant.jpg">
   <meta property="og:url" content="https://brandon-lee-portfolio.onrender.com/">
   <meta name="twitter:card" content="summary_large_image">
@@ -84,7 +84,7 @@
         <div>
           <p class="status"><span class="dot" aria-hidden="true"></span>Open to entry-level roles &amp; internships</p>
           <h1>Hi, I'm Brandon Lee.<span class="role">I build and ship real AI products.</span></h1>
-          <p class="lead">Developer and cybersecurity student who has launched two SaaS products with paying customers (ClipQuant and Moonwatchr), built desktop tools for trading research, chess and crypto, made two 3D games, and create AI videos. I use AI tools like Claude and Grok to move fast and automate work, and I'm looking for a team where I can ship features and grow as an engineer.</p>
+          <p class="lead">Developer and cybersecurity student who has launched two SaaS products with paying customers (ClipQuant and Moonwatchr), built AI agents and trading bots, and create AI videos. I use AI tools like Claude and Grok to move fast and automate work, and I'm looking for a team where I can ship features and grow as an engineer.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">See my projects</a>
             <a class="btn btn-ghost" href="resume.html"><svg aria-hidden="true"><use href="#i-file"/></svg>View resume</a>
@@ -99,9 +99,9 @@
           <div class="bar"><i></i><i></i><i></i></div>
 <pre><span class="k">const</span> <span class="p">developer</span> = {
   name: <span class="s">"Brandon Lee"</span>,
-  role: <span class="s">"<span class="cycle" data-words="[&quot;Software Developer&quot;,&quot;Cybersecurity Student&quot;,&quot;SaaS Founder&quot;,&quot;Automation Builder&quot;,&quot;AI Video Creator&quot;,&quot;Game Developer (UE5)&quot;]">Software Developer</span>"</span>,
+  role: <span class="s">"<span class="cycle" data-words="[&quot;Software Developer&quot;,&quot;Cybersecurity Student&quot;,&quot;SaaS Founder&quot;,&quot;Automation Builder&quot;,&quot;AI Video Creator&quot;]">Software Developer</span>"</span>,
   stack: [<span class="s cycle" data-words="[&quot;\&quot;JavaScript\&quot;, \&quot;Node.js\&quot;, \&quot;Python\&quot;&quot;,&quot;\&quot;Three.js\&quot;, \&quot;WebGL\&quot;, \&quot;C#\&quot;&quot;,&quot;\&quot;Claude API\&quot;, \&quot;Grok\&quot;, \&quot;Stripe\&quot;&quot;,&quot;\&quot;pandas\&quot;, \&quot;NumPy\&quot;, \&quot;Tkinter\&quot;&quot;]">"JavaScript", "Node.js", "Python"</span>],
-  shipped: <span class="s">"<span class="cycle" data-words="[&quot;clipquant.com&quot;,&quot;moonwatchr.com&quot;,&quot;LeeKits (AI video kit)&quot;,&quot;Hael (AI agents)&quot;,&quot;Pullback Bot&quot;,&quot;Dig Out&quot;,&quot;Spirit Fog (UE5)&quot;,&quot;Chess Coach&quot;,&quot;Memecoin Radar&quot;,&quot;Moonwatchr Auto&quot;,&quot;Moonwatchr Trading Bot&quot;]">clipquant.com</span>"</span>,
+  shipped: <span class="s">"<span class="cycle" data-words="[&quot;clipquant.com&quot;,&quot;moonwatchr.com&quot;,&quot;LeeKits (AI video kit)&quot;,&quot;Hael (AI agents)&quot;,&quot;Pullback Bot&quot;,&quot;Chess Coach&quot;,&quot;Memecoin Radar&quot;,&quot;Moonwatchr Auto&quot;,&quot;Moonwatchr Trading Bot&quot;]">clipquant.com</span>"</span>,
   location: <span class="s">"Sun Prairie, WI"</span>,
   openToWork: <span class="k">true</span>,
 };
@@ -116,10 +116,9 @@
         <p class="eyebrow">01 / projects</p>
         <h2 class="section-title">Things I've built</h2>
         <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="count">12</span></button>
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="count">10</span></button>
           <button type="button" class="chip" data-filter="product" aria-pressed="false">Live products <span class="count">3</span></button>
           <button type="button" class="chip" data-filter="tool" aria-pressed="false">Tools <span class="count">7</span></button>
-          <button type="button" class="chip" data-filter="game" aria-pressed="false">Games <span class="count">2</span></button>
         </div>
         <p class="sr-only" id="filterStatus" aria-live="polite"></p>
         <div class="projects">
@@ -235,28 +234,6 @@
               </div>
             </div>
           </article>
-          <article class="project reveal half" data-cat="game">
-            <button type="button" class="thumb shot" data-full="images/dig-out.jpg" data-caption="Dig Out: first-person view of a mine entrance in a 3D mountain, with a pickaxe" aria-label="View larger screenshot: Dig Out: first-person view of a mine entrance in a 3D mountain, with a pickaxe"><img src="images/dig-out.jpg" alt="Dig Out: first-person view of a mine entrance in a 3D mountain, with a pickaxe" width="800" height="449" loading="lazy" style="object-position: center 62%"><span class="zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></button>
-            <div class="project-body">
-              <p class="kind">3D browser game · Built in 30 minutes</p>
-              <h3>Dig Out</h3>
-              <p>I built this in about 30 minutes because I was bored. It's a first-person 3D mining game in the browser. Dig down through harder and harder rock to the Heart of the Mountain, carry ore back to sell to Old Bram, buy upgrades and hire a crew that keeps mining while you&#39;re away. Uses animated 3D character models, a minimap and saved progress.</p>
-              <ul class="tags"><li>JavaScript</li><li>Three.js</li><li>WebGL</li><li>Game design</li></ul>
-              <div class="links">
-                <a href="https://brandon-dig-out.onrender.com/" target="_blank" rel="noopener">Play it <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <a href="https://github.com/loveappamomo-a11y/dig-out" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
-              </div>
-            </div>
-          </article>
-          <article class="project reveal half" data-cat="game">
-            <button type="button" class="thumb shot" data-full="images/dab-neeg.jpg" data-caption="Spirit Fog: third-person view of the player in a foggy night village, with the ghost girl nearby and mission objectives on screen" aria-label="View larger screenshot: Spirit Fog: third-person view of the player in a foggy night village, with the ghost girl nearby and mission objectives on screen"><img src="images/dab-neeg.jpg" alt="Spirit Fog: third-person view of the player in a foggy night village, with the ghost girl nearby and mission objectives on screen" width="1000" height="563" loading="lazy" style="object-position: center 40%"><span class="zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span></button>
-            <div class="project-body">
-              <p class="kind">3D horror game · Unreal Engine 5</p>
-              <h3>Spirit Fog</h3>
-              <p>Third-person horror game set in a foggy, rain-soaked mountain village at night. The 400 m × 400 m world is generated in C++ at runtime, with wandering farm animals, hiding spots and mission objectives. A ghost girl hunts you by sight and sound, then turns into a teleporting boss.</p>
-              <ul class="tags"><li>Unreal Engine 5</li><li>C++</li><li>Game AI</li><li>Procedural world</li></ul>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -268,12 +245,12 @@
         <h2 class="section-title">A little about me</h2>
         <div class="about-grid">
           <div class="reveal">
-            <p>I learn by building things people can actually use. So far that's two subscription products that customers pay for, four desktop tools and two 3D games, one in the browser and one in Unreal Engine 5.</p>
+            <p>I learn by building things people can actually use. So far that's two subscription products that customers pay for, AI agent systems, trading bots and AI video tools.</p>
             <p>I like the whole loop: deciding what to build, writing the code, wiring up payments and APIs, then getting it in front of people. I use AI tools like Claude Code and Grok to move fast and automate repetitive work, and I often chain them together, using Grok to help drive my work with Claude. I also test ideas with data. Pullback Bot ran more than 10,000 backtests before it placed a single trade.</p>
             <p>Now I'm looking for an entry-level software engineering role where I can ship real features and learn from experienced engineers.</p>
           </div>
           <div class="facts reveal">
-            <div class="fact"><strong>12</strong><span>Projects built</span></div>
+            <div class="fact"><strong>10</strong><span>Projects built</span></div>
             <div class="fact"><strong>2</strong><span>Earning revenue</span></div>
             <div class="fact"><strong>10k+</strong><span>Strategy backtests run</span></div>
             <div class="fact"><strong>~100k</strong><span>Views on my AI Shorts in one week</span></div>
