@@ -324,3 +324,12 @@ body { background: transparent; }
 }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cycle.typing::after { animation: none; } }
+
+/* Current-project badge */
+.thumb.current { position: relative; }
+.badge-now {
+  position: absolute; top: 12px; left: 12px; font: 600 .72rem var(--font-mono); font-style: normal; letter-spacing: .04em;
+  text-transform: uppercase; color: #fff; background: rgb(22 163 74 / .9); padding: 4px 10px; border-radius: 999px;
+}
+.badge-now::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-right: 6px; vertical-align: 1px; animation: caret 1.4s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .badge-now::before { animation: none; } }
