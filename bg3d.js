@@ -33,15 +33,17 @@
   }
 
   // Pointer state (normalized -1..1), eased toward target
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0, active: 0 };
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0, active: 0, activeT: 0, lastMove: -1e9 };
+  const pg = { x: 0, z: 8, tx: 0, tz: 8, ok: false }; // eased pointer position on the grid
   const waves = []; // click shockwaves: {gx, gz, t}
 
   function onMove(clientX, clientY) {
     ptr.tx = (clientX / W) * 2 - 1;
     ptr.ty = (clientY / H) * 2 - 1;
-    ptr.active = 1;
+    ptr.lastMove = performance.now();
   }
-  addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
+  // Touch drags are scrolling, not aiming: only mouse/pen move the camera and the bump
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') onMove(e.clientX, e.clientY); }, { passive: true });
   addEventListener('pointerdown', (e) => {
     onMove(e.clientX, e.clientY);
     const g = screenToGrid(e.clientX, e.clientY);
@@ -69,7 +71,7 @@
   // Rough inverse: map a screen point to grid coordinates on the y=0 plane
   function screenToGrid(sx, sy) {
     let best = null, bd = Infinity;
-    for (let j = 0; j < rows; j += 2) for (let i = 0; i < cols; i += 2) {
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const gx = (i - cols / 2) * SPACING, gz = (j - rows * 0.15) * SPACING;
       const p = project(gx, 0, gz);
       if (!p) continue;
@@ -79,15 +81,16 @@
     return best;
   }
 
-  let scrollY = 0;
-  addEventListener('scroll', () => { scrollY = window.scrollY; if (reduce.matches) draw(0); }, { passive: true });
+  let scrollY = 0, scrollTarget = 0;
+  addEventListener('scroll', () => { scrollTarget = window.scrollY; if (reduce.matches) scrollY = scrollTarget; if (reduce.matches) draw(0); }, { passive: true });
 
-  function heightAt(gx, gz, t, pg) {
-    let y = Math.sin(gx * 0.45 + t * 0.9) * 0.35 + Math.cos(gz * 0.38 + t * 0.7) * 0.35
-          + Math.sin((gx + gz) * 0.22 + t * 0.5) * 0.25;
-    if (pg) { // pointer bump
-      const d = Math.hypot(gx - pg.x, gz - pg.z);
-      y += Math.exp(-d * d * 0.06) * 1.3 * ptr.active;
+  function heightAt(gx, gz, t, drift) {
+    const zz = gz + drift; // terrain scrolls with the page; pointer/ripples stay in view space
+    let y = Math.sin(gx * 0.45 + t * 0.9) * 0.35 + Math.cos(zz * 0.38 + t * 0.7) * 0.35
+          + Math.sin((gx + zz) * 0.22 + t * 0.5) * 0.25;
+    if (pg.ok && ptr.active > 0.001) { // pointer bump (smooth gaussian)
+      const dx = gx - pg.x, dz = gz - pg.z;
+      y += Math.exp(-(dx * dx + dz * dz) * 0.035) * 1.1 * ptr.active;
     }
     for (const w of waves) { // shockwave rings
       const d = Math.hypot(gx - w.gx, gz - w.gz);
@@ -105,15 +108,15 @@
     const m = c.match(/\d+/g); return m ? m.slice(0, 3).map(Number) : [37, 99, 235];
   }
 
-  let pointerGrid = null, gridTimer = 0;
+  let gridTimer = 0;
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
     const [ar, ag, ab] = hexToRgb(accent);
     const [fr, fgc, fb] = hexToRgb(fg);
 
     // Camera follows pointer and scroll
-    cam.yaw = ptr.x * 0.25;
-    cam.tilt = 0.30 + ptr.y * 0.06 + Math.min(scrollY / 5000, 0.18);
+    cam.yaw = ptr.x * 0.14;
+    cam.tilt = 0.30 + ptr.y * 0.04 + Math.min(scrollY / 5000, 0.18);
     cam.height = 3.2 + Math.sin(t * 0.2) * 0.15;
     const drift = scrollY * 0.004;
 
@@ -123,7 +126,7 @@
       for (let i = 0; i < cols; i++) {
         const gx = (i - cols / 2) * SPACING;
         const gz = (j - rows * 0.15) * SPACING;
-        const y = heightAt(gx, gz + drift, t, pointerGrid);
+        const y = heightAt(gx, gz, t, drift);
         const p = project(gx, y, gz);
         if (p) p.h = y;
         pts[j][i] = p;
@@ -172,7 +175,7 @@
         const cg = Math.round(fgc + (ag - fgc) * (0.55 + mix * 0.45));
         const cb = Math.round(fb + (ab - fb) * (0.55 + mix * 0.45));
         ctx.fillStyle = `rgba(${cr},${cg},${cb},${a})`;
-        if (r < 1.6) ctx.fillRect(p.x - r / 2, p.y - r / 2, r, r); else { ctx.beginPath(); ctx.arc(p.x, p.y, r / 2, 0, Math.PI * 2); ctx.fill(); }
+        ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.5, r / 2), 0, Math.PI * 2); ctx.fill();
       }
     }
   }
@@ -180,12 +183,22 @@
   let last = performance.now(), time = 0, raf = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
-    ptr.x += (ptr.tx - ptr.x) * 0.06;
-    ptr.y += (ptr.ty - ptr.y) * 0.06;
-    ptr.active *= 0.995;
+    // Frame-rate independent easing: everything glides toward its target
+    const ease = (rate) => 1 - Math.pow(1 - rate, dt * 60);
+    ptr.x += (ptr.tx - ptr.x) * ease(0.035);
+    ptr.y += (ptr.ty - ptr.y) * ease(0.035);
+    const wantActive = now - ptr.lastMove < 2500 ? 1 : 0;
+    ptr.active += (wantActive - ptr.active) * ease(wantActive ? 0.05 : 0.015);
+    scrollY += (scrollTarget - scrollY) * ease(0.08);
     for (const w of waves) w.t += dt;
     while (waves.length && waves[0].t > 2.2) waves.shift();
-    if ((gridTimer += dt) > 0.1) { gridTimer = 0; pointerGrid = screenToGridFromPtr(); }
+    if ((gridTimer += dt) > 0.08) {
+      gridTimer = 0;
+      const g = screenToGridFromPtr();
+      if (g) { pg.tx = g.x; pg.tz = g.z; if (!pg.ok) { pg.x = g.x; pg.z = g.z; pg.ok = true; } }
+    }
+    pg.x += (pg.tx - pg.x) * ease(0.09);
+    pg.z += (pg.tz - pg.z) * ease(0.09);
     draw(time);
     raf = requestAnimationFrame(frame);
   }
