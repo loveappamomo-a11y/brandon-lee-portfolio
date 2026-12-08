@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brandon Lee — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Single-column, ATS-friendly layout: real text, standard headings, no tables or columns. */
+    :root { --fg: #09090B; --muted: #475569; --accent: #2563EB; --border: #E4E4E7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #F4F4F5; color: var(--fg); font: 400 10pt/1.38 "DM Sans", Arial, sans-serif; }
+    .toolbar {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      padding: 16px 16px 12px;
+    }
+    .toolbar a, .toolbar button {
+      min-height: 44px; padding: 0 20px; border-radius: 10px; font: 600 15px "DM Sans", sans-serif;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none;
+      border: 1px solid #D4D4D8; background: #fff; color: var(--fg); transition: transform .15s;
+    }
+    .toolbar button { background: #18181B; color: #fff; border-color: #18181B; }
+    .toolbar a:hover, .toolbar button:hover { transform: translateY(-1px); }
+    .toolbar :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .tip { text-align: center; color: var(--muted); font-size: 13px; margin: 0 16px 16px; }
+
+    .page {
+      width: 8.5in; min-height: 11in; margin: 0 auto 40px; background: #fff;
+      padding: 0.5in 0.6in; box-shadow: 0 8px 30px rgb(0 0 0 / .08);
+    }
+    header { border-bottom: 2px solid var(--fg); padding-bottom: 10px; margin-bottom: 4px; }
+    h1 { font: 700 24pt/1.1 "Space Grotesk", Arial, sans-serif; margin: 0; letter-spacing: -0.02em; }
+    .title { color: var(--accent); font-weight: 700; font-size: 12pt; margin: 2px 0 6px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 9.5pt; }
+    .contact a { color: inherit; text-decoration: none; }
+    h2 {
+      font: 700 10.5pt "Space Grotesk", Arial, sans-serif; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--accent); margin: 11px 0 5px; padding-bottom: 2px; border-bottom: 1px solid var(--border);
+    }
+    p { margin: 0; }
+    .item { margin-bottom: 6px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .row strong { font-size: 10.5pt; }
+    .date { color: var(--muted); font-size: 9.5pt; white-space: nowrap; }
+    .sub { color: var(--muted); font-style: italic; }
+    ul { margin: 3px 0 0; padding-left: 16px; }
+    li { margin-bottom: 1px; }
+    .skills p { margin-bottom: 2px; }
+    .skills strong { display: inline-block; min-width: 92px; }
+    .edit { background: #FEF9C3; } /* highlights placeholders on screen only */
+
+    @media screen and (max-width: 880px) {
+      .page { width: auto; min-height: 0; margin: 0 12px 24px; padding: 28px 22px; }
+      .row { flex-direction: column; gap: 0; }
+    }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .toolbar, .tip { display: none; }
+      .page { margin: 0; box-shadow: none; width: 8.5in; min-height: 0; padding: 0.4in 0.6in 0.3in; }
+      .edit { background: none; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">&larr; Back to website</a>
+    <a href="Brandon-Lee-Resume.pdf" download>Download PDF</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+  <p class="tip">In the print dialog choose "Save as PDF" and turn off "Headers and footers".</p>
+
+  <main class="page">
+    <header>
+      <h1>Brandon Lee</h1>
+      <p class="title">Software Developer · Founder of ClipQuant &amp; Moonwatchr</p>
+      <div class="contact">
+        <span>Sun Prairie, WI</span>
+        <a href="tel:+16082256286">(608) 225-6286</a>
+        <a href="mailto:migtyb7@gmail.com">migtyb7@gmail.com</a>
+        <a href="https://clipquant.com">clipquant.com</a>
+        <a href="https://moonwatchr.com">moonwatchr.com</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Software developer and cybersecurity student who has built and launched two SaaS products with paying customers, <strong>ClipQuant</strong> (AI video clipping) and <strong>Moonwatchr</strong> (crypto prediction calls), four desktop tools and a 3D browser game, using JavaScript/Node.js, Python and C#. Experienced with payments, third-party APIs, backtesting, and AI automation with Claude and Grok. Seeking an entry-level software role.</p>
+    </section>
+
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <p><strong>Languages:</strong> JavaScript, Python, HTML, CSS, C#</p>
+      <p><strong>Libraries:</strong> Node.js, Three.js (WebGL), pandas, NumPy, Tkinter</p>
+      <p><strong>APIs / AI:</strong> Claude API (Anthropic SDK), Stripe, X API (OAuth 2.0), Alpaca, Webull, DexScreener, CoinGecko</p>
+      <p><strong>Tools:</strong> Claude Code, Grok (xAI), Git, VS Code, backtesting, Stockfish (UCI)</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="row"><strong>Founder &amp; Developer, ClipQuant and Moonwatchr</strong><span class="date">2025 – Present</span></div>
+        <p class="sub">Independent · clipquant.com · moonwatchr.com</p>
+        <ul>
+          <li>Launched two subscription products with paying customers; built product, payments, pricing and marketing.</li>
+          <li><strong>ClipQuant:</strong> AI tool that turns long videos into captioned vertical clips. Has 4 paid tiers ($9–$99/mo), 17 caption languages, Premiere/Resolve/SRT exports and an API.</li>
+          <li><strong>Moonwatchr:</strong> UP/DOWN calls for short-term BTC, DOGE and SOL prediction markets on Polymarket and Kalshi. Has a public graded track record (79.6% across 721 Dogecoin windows), Stripe billing and trading bots.</li>
+          <li>Built <strong>Moonwatchr Auto</strong> (Node.js, Claude API, X API, C#): schedules promo posts, writes new ones with AI, and drafts replies that a person approves before sending.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <div class="row"><strong>Pullback Bot: Automated Swing-Trading Bot</strong><span class="date">Python, pandas, Webull, Alpaca</span></div>
+        <ul>
+          <li>Swing-trading bot that trades automatically for you on Webull and Alpaca accounts (paper or live), run from a one-click Tkinter desktop app.</li>
+          <li>Strategy picked from 10,000+ backtests on 2010–2019 data; it won 71% of trades on 2020–2026 data it had never seen.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><strong>Dig Out: 3D Mining Game</strong><span class="date">JavaScript, Three.js</span></div>
+        <ul><li>First-person browser game: mine down to the Heart of the Mountain, sell ore, buy upgrades and hire a crew that works while you're away. Uses animated 3D models.</li></ul>
+      </div>
+      <div class="item">
+        <div class="row"><strong>Chess Coach</strong><span class="date">JavaScript, Node.js, Stockfish</span></div>
+        <ul><li>Chess trainer that runs the Stockfish engine over UCI through a Node.js server, with a live evaluation bar, hints and blunder explanations.</li></ul>
+      </div>
+      <div class="item">
+        <div class="row"><strong>Memecoin Radar</strong><span class="date">JavaScript, REST APIs</span></div>
+        <ul><li>Solana token scanner that combines 4 data APIs (DexScreener, CoinGecko, GeckoTerminal, RugCheck) with rug-risk reports and Phantom wallet support.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="row"><strong>Cybersecurity (in progress)</strong><span class="date">Expected Fall 2027</span></div>
+        <p class="sub">Madison Area Technical College (MATC), Madison, WI</p>
+      </div>
+      <div class="item">
+        <div class="row"><strong>Front-End Developer program (Web Development)</strong><span class="date">~1.5 years, front- and back-end coursework</span></div>
+        <p class="sub">Madison Area Technical College (MATC), Madison, WI</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

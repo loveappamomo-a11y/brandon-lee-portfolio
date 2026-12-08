@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: brandon-lee-portfolio
+    runtime: static
+    buildCommand: echo "Static site, no build step"
+    staticPublishPath: ./
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
